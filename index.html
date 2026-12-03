@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ass JS</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+      <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+      <link rel="stylesheet" href="assets/CSS/bootstrap.min.css">
+      <link rel="stylesheet" href="assets/CSS/main.css">
+</head>
+<body>
+
+    <!-- ========== Start Section Nav ========== -->
+   <nav class="navbar custom-navbar sticky-top">
+    <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-3 m-0" href="#">
+       <span class="rounded-circle bg-danger d-inline-flex align-items-center justify-content-center p-2" style="width:44px; height: 44px;">
+        <img src="./assets/images/utensils-solid-full.png" alt="What's For Dinner" class="w-75 h=75 object-fit-contain">
+
+       </span>
+        <div>
+          <h1 class="brand-title">What's For Dinner</h1>
+          <p class="brand-subtitle">Your daily meal inspiration</p>
+        </div>
+      </a>
+
+      <div class="d-flex align-items-center gap-3">
+        
+        <button type="button" class="nav-icon-btn" title="Saved Recipes">
+            <i class="fa-solid fa-bookmark"></i>
+        </button>
+
+        <button type="button" class="nav-icon-btn" title="History">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+
+        </button>
+
+        <button type="button" class="nav-icon-btn" title="Settings">
+         <i class="fa-solid fa-gear"></i>
+        </button>
+
+        <a href="#" class="profile-link">
+          <img
+            src="./assets/images/avatar-4 (1).jpg"
+            alt="User Profile"
+            class="profile-avatar"
+          />
+        </a>
+
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ========== Start Section Header ========== -->
+ 
+  <main class="container my-5">
+  <section id="meals-section" class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="card recipe-card border-0 shadow-sm rounded-4 p-4">
+        <div class="row g-4 align-items-stretch">
+
+          <div class="col-md-5 d-flex flex-column justify-content-between">
+            <div>
+              <div class="position-relative">
+                <img id="recipeImg"
+                  src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800"
+                  alt="Mediterranean Quinoa Bowl"
+                  class="recipe-img w-100 rounded-4 shadow-sm"
+                />
+                <span class="badge rounded-pill bg-white text-dark shadow-sm position-absolute top-0 start-0 m-3 px-3 py-2">
+                  <i class="fa-solid fa-star text-warning me-1"></i>
+                  <span id="recipeRating">4.5</span>
+                   <span class="text-muted">(<span id="recipeCount">156</span> reviews)</span>
+                </span>
+              </div>
+
+              <div class="row g-2 text-center mt-2">
+                <div class="col-4">
+                  <div class="stat-box p-2 rounded-3">
+                    <i class="fa-regular fa-clock text-danger mb-1"></i>
+                    <span class="d-block stat-label">Prep Time</span>
+                    <span class="stat-value" id="prepTime">15 mins</span>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="stat-box p-2 rounded-3">
+                    <i class="fa-solid fa-fire text-danger mb-1"></i>
+                    <span class="d-block stat-label">Cook Time</span>
+                    <span class="stat-value" id="cookTime">35 mins</span>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="stat-box p-2 rounded-3">
+                    <i class="fa-solid fa-user-group text-danger mb-1"></i>
+                    <span class="d-block stat-label">Servings</span>
+                    <span class="stat-value" id="servings">4 people</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+         
+          </div>
+
+          <div class="col-md-7 ps-md-4 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="d-flex gap-2"id="recipeBadges">
+                  <span class="badge rounded-pill bg-success-subtle text-success px-3 py-2">Easy</span>
+                  <span class="badge rounded-pill bg-primary-subtle text-primary px-3 py-2">Mediterranean</span>
+                </div>
+                <div class="d-flex gap-2">
+                  <button type="button" class="action-icon-btn" title="Save">
+                    <i class="fa-solid fa-bookmark"></i>
+                  </button>
+                  <button type="button" class="action-icon-btn" title="Share">
+                    <i class="fa-solid fa-share-nodes"></i>
+                  </button>
+                </div>
+              </div>
+
+              <h2 class="fw-bold mb-1" id="recipeTitle">Mediterranean Quinoa Bowl</h2>
+              <p class="text-muted mb-3" id="recipeDesc">
+                Healthy bowl with quinoa, vegetables, and tahini dressing
+              </p>
+
+            
+              <div class="alert alert-danger-custom d-flex align-items-center gap-3 py-2 px-3 rounded-3 mb-4">
+                <i class="fa-solid fa-triangle-exclamation text-danger fs-5"></i>
+                <div>
+                  <strong class="d-block text-danger small" id="prepAlert">Extended Preparation Time</strong>
+                  <span class="text-muted small">This recipe requires more than 45 minutes to prepare. Plan accordingly!</span>
+                </div>
+              </div>
+
+              <ul class="nav nav-tabs recipe-tabs mb-3" id="recipeTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#ingredients" type="button">
+                    <i class="fa-solid fa-list-ul me-1"></i> Ingredients
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#instructions" type="button">
+                    <i class="fa-solid fa-book-open me-1"></i> Instructions
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#nutrition" type="button">
+                    <i class="fa-solid fa-chart-pie me-1"></i> Nutrition
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tips" type="button">
+                    <i class="fa-solid fa-lightbulb me-1"></i> Chef's Tips
+                  </button>
+                </li>
+              </ul>
+
+              <div class="tab-content tab-scroll-box pe-2">
+                <div class="tab-pane fade show active" id="ingredients">
+                  <ul class="list-unstyled d-flex flex-column gap-2 mb-0" id="ingredientsList">
+                    <li class="d-flex align-items-center gap-2">
+                      <span class="step-badge">1</span>
+                      <span>1 cup quinoa</span>
+                    </li>
+                    <li class="d-flex align-items-center gap-2">
+                      <span class="step-badge">2</span>
+                      <span>Cherry tomatoes, halved</span>
+                    </li>
+                    <li class="d-flex align-items-center gap-2">
+                      <span class="step-badge">3</span>
+                      <span>Cucumber, diced</span>
+                    </li>
+                    <li class="d-flex align-items-center gap-2">
+                      <span class="step-badge">4</span>
+                      <span>Red onion, sliced</span>
+                    </li>
+                        <li class="d-flex align-items-center gap-2">
+                      <span class="step-badge">5</span>
+                      <span>Kalamata olives</span>
+                    </li>
+                        <li class="d-flex align-items-center gap-2">
+                      <span class="step-badge">6</span>
+                      <span>Feta cheese, crumbled</span>
+                    </li>
+                          <li class="d-flex align-items-center gap-2">
+                      <span class="step-badge">7</span>
+                      <span>Fresh parsley</span>
+                    </li>
+                          <li class="d-flex align-items-center gap-2">
+                      <span class="step-badge">8</span>
+                      <span>Tahini dressing</span>
+                    </li>
+                  </ul>
+                </div>
+
+              <div class="tab-pane fade" id="instructions">
+  <ol class="list-unstyled d-flex flex-column gap-3 mb-0" id="instructionsList">
+    <li class="d-flex align-items-start gap-3">
+      <span class="instruction-num">1</span>
+      <span>Rinse quinoa thoroughly. Cook according to package directions, usually 15 minutes.</span>
+    </li>
+    <li class="d-flex align-items-start gap-3">
+      <span class="instruction-num">2</span>
+      <span>While quinoa cooks, prepare all vegetables and set aside.</span>
+    </li>
+    <li class="d-flex align-items-start gap-3">
+      <span class="instruction-num">3</span>
+      <span>For tahini dressing: mix tahini, lemon juice, garlic, and water until smooth.</span>
+    </li>
+    <li class="d-flex align-items-start gap-3">
+      <span class="instruction-num">4</span>
+      <span>Fluff cooked quinoa with a fork and let cool slightly.</span>
+    </li>
+    <li class="d-flex align-items-start gap-3">
+      <span class="instruction-num">5</span>
+      <span>Arrange quinoa in bowls. Top with tomatoes, cucumber, onion, and olives.</span>
+    </li>
+  </ol>
+</div>
+
+    <div class="tab-pane fade" id="nutrition">
+  <div class="row g-3">
+
+    <div class="col-md-6 d-flex flex-column gap-3">
+      <div class="nutrition-item d-flex align-items-center justify-content-between p-3 rounded-3">
+        <div class="d-flex align-items-center gap-2">
+          <i class="fa-solid fa-fire-flame-curved text-danger"></i>
+          <span class="nutrition-label">Calories</span>
+        </div>
+        <span class="nutrition-value" id="calVal">480 kcal</span>
+      </div>
+
+      <div class="nutrition-item d-flex align-items-center justify-content-between p-3 rounded-3">
+        <div class="d-flex align-items-center gap-2">
+          <i class="fa-solid fa-wheat-awn text-warning"></i>
+          <span class="nutrition-label">Carbohydrates</span>
+        </div>
+        <span class="nutrition-value" id="carbVal">58g</span>
+      </div>
+
+      <div class="nutrition-item d-flex align-items-center justify-content-between p-3 rounded-3">
+        <div class="d-flex align-items-center gap-2">
+          <i class="fa-solid fa-seedling text-success"></i>
+          <span class="nutrition-label">Fiber</span>
+        </div>
+        <span class="nutrition-value"id="fiberVal">10g</span>
+      </div>
+    </div>
+
+    <div class="col-md-6 d-flex flex-column gap-3">
+      <div class="nutrition-item d-flex align-items-center justify-content-between p-3 rounded-3">
+        <div class="d-flex align-items-center gap-2">
+          <i class="fa-solid fa-drumstick-bite text-primary"></i>
+          <span class="nutrition-label">Protein</span>
+        </div>
+        <span class="nutrition-value" id="protVal">18g</span>
+      </div>
+
+      <div class="nutrition-item d-flex align-items-center justify-content-between p-3 rounded-3">
+        <div class="d-flex align-items-center gap-2">
+          <i class="fa-solid fa-droplet text-danger"></i>
+          <span class="nutrition-label">Fat</span>
+        </div>
+        <span class="nutrition-value" id="fatVal">20g</span>
+      </div>
+
+      <div class="nutrition-item d-flex align-items-center justify-content-between p-3 rounded-3">
+        <div class="d-flex align-items-center gap-2">
+          <i class="fa-solid fa-cubes text-info"></i>
+          <span class="nutrition-label">Sodium</span>
+        </div>
+        <span class="nutrition-value" id="sodVal">540mg</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+     <div class="tab-pane fade" id="tips">
+  <div class="d-flex flex-column gap-4" id="tipsList">
+
+    <div class="tip-box d-flex align-items-center gap-3 p-3 rounded-3">
+      <i class="fa-solid fa-circle-check tip-icon"></i>
+      <span class="tip-text">Rinse quinoa well to remove bitter coating</span>
+    </div>
+
+    <div class="tip-box d-flex align-items-center gap-3 p-3 rounded-3">
+      <i class="fa-solid fa-circle-check tip-icon"></i>
+      <span class="tip-text">Let quinoa cool before adding fresh ingredients</span>
+    </div>
+
+    <div class="tip-box d-flex align-items-center gap-3 p-3 rounded-3">
+      <i class="fa-solid fa-circle-check tip-icon"></i>
+      <span class="tip-text">Make extra tahini dressing - it keeps well in the fridge</span>
+    </div>
+
+    <div class="tip-box d-flex align-items-center gap-3 p-3 rounded-3">
+      <i class="fa-solid fa-circle-check tip-icon"></i>
+      <span class="tip-text">Add grilled chicken or chickpeas for extra protein</span>
+    </div>
+
+  </div>
+</div>
+              </div>
+
+    </div>  
+
+      <div class="d-flex justify-content-start mt-3">
+    <button
+              type="button"
+              id="tryAnotherBtn"
+              class="btn btn-primary-custom  btn-sm px-3 py-2 rounded-3 d-inline-flex align-items-center gap-2"
+            >
+              <i class="fa-solid fa-rotate"></i> Try Another Recipe
+            </button>
+    </div>
+           
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+          
+
+   
+    
+
+
+ 
+    <script src="assets/JS/bootstrap.bundle.min.js"></script>
+    <script src="assets/JS/main.js"></script>
+</body>
+</html>
